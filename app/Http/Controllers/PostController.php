@@ -40,6 +40,16 @@ class PostController extends Controller
         ], 201);
     }
 
+    public function show($id)
+    {
+        $post = Post::findOrFail($id);
+
+        return response()->json([
+            'message' => 'Post fetch successfully',
+            'post' => $post
+        ]);
+    }
+
      public function delete(Request $request,$id){
         $post = Post::findOrFail($id); 
 

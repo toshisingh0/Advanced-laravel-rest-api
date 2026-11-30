@@ -22,6 +22,8 @@ Route::post('products', [ProductController::class, 'store']);
 Route::get('products', [ProductController::class, 'index']);
 Route::put('/products/{id}',[ProductController::class,'update']);
 Route::delete('/products/{id}',[ProductController::class,'delete']);
+Route::get('/products/{id}', [ProductController::class, 'show']);
+
 
 
 Route::post('categories', [CategoryController::class, 'store']);
@@ -36,13 +38,13 @@ Route::post('login', [AuthController::class, 'login']);
 Route::get('/users', [AuthController::class, 'users']);
 
 Route::middleware('auth:sanctum')->group(function () {
-	Route::get('posts', [PostController::class, 'index']);
+	// Route::get('posts', [PostController::class, 'index']);
 	Route::post('/posts/{post}/documents', [PostDocumentController::class,'store']);
 Route::middleware('role:admin')->group(function () {
 
-	Route::post('posts', [PostController::class, 'store']);
-	Route::put('posts/{id}', [PostController::class, 'update']);
-	Route::delete('posts/{id}', [PostController::class, 'delete']);
+	// Route::post('posts', [PostController::class, 'store']);
+	// Route::put('posts/{id}', [PostController::class, 'update']);
+	// Route::delete('posts/{id}', [PostController::class, 'delete']);
 	Route::get('/posts/trashed', [PostController::class, 'trashed']);
 	Route::patch('/posts/{id}/restore',[PostController::class, 'restore']);
 	Route::delete('/posts/{id}/force-delete', [PostController::class, 'forceDelete']
@@ -56,3 +58,10 @@ Route::middleware('auth:sanctum')->group(function(){
 	Route::post('/orders', [OrderController::class, 'store']);
 });
 Route::middleware('auth:sanctum')->post('/transfer', [TransferController::class, 'transfer']);
+
+
+Route::post('posts', [PostController::class, 'store']);
+	Route::put('posts/{id}', [PostController::class, 'update']);
+	Route::delete('posts/{id}', [PostController::class, 'delete']);
+		Route::get('posts', [PostController::class, 'index']);
+		Route::get('/posts/{id}', [PostController::class, 'show']);

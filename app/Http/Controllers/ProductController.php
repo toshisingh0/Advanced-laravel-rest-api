@@ -1,8 +1,4 @@
-//Controller ko ProductPriceService ki dependency chahiye.
-
-//Laravel Service Container automatically ProductPriceService ka object banakar inject kar deta hai.
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Storage;
@@ -104,6 +100,12 @@ class ProductController extends Controller
             'message' => 'Product update successfully.',
             'data' => $product
         ], 200);
+    }
+
+    public function show($id)
+    {
+        $product = Product::findOrFail($id);
+        return response()->json(['product' => $product]);
     }
     
     public function delete($id){
